@@ -1,5 +1,6 @@
 import os
 from fastapi import FastAPI
+from fastapi.responses import PlainTextResponse
 
 app = FastAPI(title="AppThrust FastAPI Template")
 
@@ -7,6 +8,6 @@ app = FastAPI(title="AppThrust FastAPI Template")
 def read_root():
     return {"service": "fastapi", "databaseConfigured": bool(os.getenv("DATABASE_URL"))}
 
-@app.get("/healthz", status_code=204)
+@app.get("/healthz", response_class=PlainTextResponse)
 def healthz():
-    return None
+    return "ok"
